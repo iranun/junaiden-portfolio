@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}{{ project.title }} | Junaiden Alon{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <a class="back-link" href="{% url 'home' %}#works">← Back to Works</a>
+
+    <div class="project-cover detail-cover">
+      {% if project.image_url %}<img src="{{ project.image_url }}" alt="{{ project.title }}">{% endif %}
+      <span class="cover-year">{{ project.year }}</span>
+      <span class="cover-code">{{ project.category }}</span>
+    </div>
+
+    <div class="detail-body">
+      <div class="project-meta">
+        <span class="pill">{{ project.category }}</span>
+        {% if project.role %}<span>{{ project.role }}</span>{% endif %}
+        {% if project.featured %}<span>★ Featured</span>{% endif %}
+      </div>
+
+      <h1>{{ project.title }}</h1>
+      <p class="hero-headline">{{ project.summary }}</p>
+
+      {% if project.details %}
+        <div class="card detail-box">
+          <p class="eyebrow">About this project</p>
+          <div class="detail-text">{{ project.details }}</div>
+        </div>
+      {% endif %}
+
+      {% if project.tech_list %}
+        <div class="chips" style="margin-top:1.4rem;">
+          {% for tech in project.tech_list %}<span class="chip">{{ tech }}</span>{% endfor %}
+        </div>
+      {% endif %}
+
+      <div class="project-links" style="margin-top:1.8rem;">
+        {% if project.live_url %}<a class="btn btn-primary" href="{{ project.live_url }}" target="_blank" rel="noopener">Live Demo ↗</a>{% endif %}
+        {% if project.repo_url %}<a class="btn btn-ghost" href="{{ project.repo_url }}" target="_blank" rel="noopener">View Source ↗</a>{% endif %}
+        <a class="btn btn-ghost" href="{% url 'home' %}#contact">Contact Me</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

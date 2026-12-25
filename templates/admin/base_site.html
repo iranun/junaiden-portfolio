@@ -1,0 +1,25 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ site_title|default:'Junaiden Alon Portfolio Admin' }}{% endblock %}
+
+{% block extrastyle %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'css/admin.css' %}">
+{% endblock %}
+
+{% block branding %}
+<div id="site-name" class="ja-branding">
+  <a href="{% url 'admin:index' %}">
+    <span class="ja-brand-mark">JA</span>
+    <span class="ja-brand-text">
+      <strong>Junaiden Alon</strong>
+      <small>Portfolio Admin</small>
+    </span>
+  </a>
+</div>
+{% endblock %}
+
+{% block nav-global %}
+  <a class="ja-view-site" href="{% url 'home' %}">↗ View Portfolio</a>
+{% endblock %}

@@ -1,0 +1,440 @@
+/* ==========================================================================
+   Junaiden Alon — Portfolio Admin Theme
+   Matches the public portfolio's dark developer look.
+   Supports Django's built-in Light / Dark / Auto theme toggle.
+   ========================================================================== */
+
+:root,
+html[data-theme="light"] {
+  --primary: #1b2b47;
+  --secondary: #0284c7;
+  --accent: #38bdf8;
+  --primary-fg: #ffffff;
+
+  --body-fg: #0f172a;
+  --body-bg: #f7f9fd;
+  --body-quiet-color: #55647d;
+  --body-medium-color: #334155;
+  --body-loud-color: #020617;
+
+  --header-bg: #0e1729;
+  --header-color: #eaf0fb;
+  --header-branding-color: #38bdf8;
+  --header-link-color: #dbe6f8;
+
+  --breadcrumbs-bg: #17243d;
+  --breadcrumbs-fg: #9baac4;
+  --breadcrumbs-link-fg: #e2e8f0;
+
+  --link-fg: #0284c7;
+  --link-hover-color: #0369a1;
+  --link-selected-fg: #4f46e5;
+
+  --hairline-color: #e2e8f0;
+  --border-color: #cbd5e1;
+  --error-fg: #dc2626;
+
+  --darkened-bg: #eef2f9;
+  --selected-bg: #e4ecf7;
+  --selected-row: #dbeafe;
+
+  --button-fg: #ffffff;
+  --button-bg: #0284c7;
+  --button-hover-bg: #0369a1;
+  --default-button-bg: #4f46e5;
+  --default-button-hover-bg: #4338ca;
+  --close-button-bg: #64748b;
+  --close-button-hover-bg: #475569;
+  --delete-button-bg: #dc2626;
+  --delete-button-hover-bg: #b91c1c;
+
+  --object-tools-fg: #ffffff;
+  --object-tools-bg: #334155;
+  --object-tools-hover-bg: #1e293b;
+
+  --message-success-bg: #dcfce7;
+  --message-info-bg: #e0f2fe;
+  --message-warning-bg: #fef3c7;
+  --message-error-bg: #fee2e2;
+
+  --font-family-primary: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-family-code: ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  html[data-theme="auto"] {
+    --primary: #1b2b47;
+    --secondary: #38bdf8;
+    --accent: #818cf8;
+    --primary-fg: #06101f;
+
+    --body-fg: #eaf0fb;
+    --body-bg: #0a0f1c;
+    --body-quiet-color: #9baac4;
+    --body-medium-color: #c4d0e6;
+    --body-loud-color: #ffffff;
+
+    --header-bg: #0e1729;
+    --header-color: #eaf0fb;
+    --header-branding-color: #38bdf8;
+    --header-link-color: #dbe6f8;
+
+    --breadcrumbs-bg: #121d33;
+    --breadcrumbs-fg: #9baac4;
+    --breadcrumbs-link-fg: #7dd3fc;
+
+    --link-fg: #38bdf8;
+    --link-hover-color: #7dd3fc;
+    --link-selected-fg: #a5b4fc;
+
+    --hairline-color: #1f2c45;
+    --border-color: #2a3a59;
+    --error-fg: #f87171;
+
+    --darkened-bg: #111a2e;
+    --selected-bg: #17233c;
+    --selected-row: #14324a;
+
+    --button-fg: #ffffff;
+    --button-bg: #0284c7;
+    --button-hover-bg: #0369a1;
+    --default-button-bg: #4f46e5;
+    --default-button-hover-bg: #4338ca;
+    --close-button-bg: #334155;
+    --close-button-hover-bg: #475569;
+    --object-tools-bg: #1e293b;
+    --object-tools-hover-bg: #334155;
+
+    --message-success-bg: #064e3b;
+    --message-info-bg: #0c4a6e;
+    --message-warning-bg: #78350f;
+    --message-error-bg: #7f1d1d;
+
+    color-scheme: dark;
+  }
+}
+
+html[data-theme="dark"] {
+  --primary: #1b2b47;
+  --secondary: #38bdf8;
+  --accent: #818cf8;
+  --primary-fg: #06101f;
+
+  --body-fg: #eaf0fb;
+  --body-bg: #0a0f1c;
+  --body-quiet-color: #9baac4;
+  --body-medium-color: #c4d0e6;
+  --body-loud-color: #ffffff;
+
+  --header-bg: #0e1729;
+  --header-color: #eaf0fb;
+  --header-branding-color: #38bdf8;
+  --header-link-color: #dbe6f8;
+
+  --breadcrumbs-bg: #121d33;
+  --breadcrumbs-fg: #9baac4;
+  --breadcrumbs-link-fg: #7dd3fc;
+
+  --link-fg: #38bdf8;
+  --link-hover-color: #7dd3fc;
+  --link-selected-fg: #a5b4fc;
+
+  --hairline-color: #1f2c45;
+  --border-color: #2a3a59;
+  --error-fg: #f87171;
+
+  --darkened-bg: #111a2e;
+  --selected-bg: #17233c;
+  --selected-row: #14324a;
+
+  --button-fg: #ffffff;
+  --button-bg: #0284c7;
+  --button-hover-bg: #0369a1;
+  --default-button-bg: #4f46e5;
+  --default-button-hover-bg: #4338ca;
+  --close-button-bg: #334155;
+  --close-button-hover-bg: #475569;
+  --object-tools-bg: #1e293b;
+  --object-tools-hover-bg: #334155;
+
+  --message-success-bg: #064e3b;
+  --message-info-bg: #0c4a6e;
+  --message-warning-bg: #78350f;
+  --message-error-bg: #7f1d1d;
+
+  color-scheme: dark;
+}
+
+/* ---------- Header & Branding ---------- */
+#header {
+  min-height: 70px;
+  height: auto;
+  padding: .6rem 24px;
+  background: linear-gradient(105deg, #0c1527, #162544) !important;
+  border-bottom: 1px solid rgba(56, 189, 248, .2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+
+#branding #site-name a {
+  display: inline-flex;
+  align-items: center;
+  gap: .7rem;
+  color: #eaf0fb;
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  font-size: 1rem;
+  line-height: 1.1;
+  font-weight: 700;
+}
+
+.ja-brand-mark {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #38bdf8, #818cf8);
+  color: #06101f;
+  font-size: .9rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+}
+
+.ja-brand-text { display: flex; flex-direction: column; }
+.ja-brand-text small {
+  color: #7dd3fc;
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+#user-tools {
+  font-size: .86rem;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+#user-tools a, #user-tools button {
+  color: #cbd5e1;
+  text-transform: none;
+  font-weight: 500;
+}
+#user-tools a:hover, #user-tools button:hover { color: #38bdf8; }
+
+.ja-view-site {
+  display: inline-block;
+  padding: .38rem .85rem;
+  border: 1px solid rgba(125, 211, 252, .35);
+  border-radius: 999px;
+  color: #bae6fd;
+  font-size: .82rem;
+  font-weight: 600;
+}
+.ja-view-site:hover { background: rgba(56, 189, 248, .12); color: #fff; }
+
+.breadcrumbs {
+  padding: .7rem 24px;
+  background: var(--breadcrumbs-bg);
+  font-size: .86rem;
+}
+
+/* ---------- Sidebar ---------- */
+#nav-sidebar {
+  background: var(--darkened-bg);
+  border-right: 1px solid var(--hairline-color);
+}
+#nav-sidebar .nav-sidebar-section { border-bottom: 1px solid var(--hairline-color); }
+#nav-sidebar .nav-sidebar-section h2 { color: var(--body-quiet-color); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; }
+#nav-sidebar a { font-size: .9rem; border-radius: 8px; margin: 1px 8px; padding: .5rem 10px; }
+#nav-sidebar a.current { background: rgba(56, 189, 248, .14); color: var(--link-fg); }
+
+/* ---------- Content & Cards ---------- */
+#content { padding: 1.6rem 24px 2.5rem; }
+#content h1, #content h2 {
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  letter-spacing: -.02em;
+}
+#content h1 { font-size: 1.8rem; font-weight: 700; }
+
+.module {
+  border: 1px solid var(--hairline-color);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(2, 6, 23, .06);
+}
+.module h2, .module caption {
+  background: var(--darkened-bg);
+  border-bottom: 1px solid var(--hairline-color);
+  padding: .85rem 1rem;
+  font-weight: 600;
+}
+
+/* Dashboard welcome banner */
+.ja-admin-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  padding: 1.6rem 1.8rem;
+  margin-bottom: 1.6rem;
+  border-radius: 18px;
+  border: 1px solid rgba(56, 189, 248, .22);
+  background:
+    radial-gradient(420px circle at 12% 0%, rgba(56, 189, 248, .16), transparent 65%),
+    radial-gradient(360px circle at 95% 20%, rgba(129, 140, 248, .16), transparent 65%),
+    var(--darkened-bg);
+}
+.ja-admin-eyebrow {
+  display: inline-block;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--link-fg);
+  margin-bottom: .4rem;
+}
+.ja-admin-hero h1 { margin: 0 0 .35rem; font-size: 1.75rem; }
+.ja-admin-hero p { margin: 0; color: var(--body-quiet-color); font-size: .93rem; }
+.ja-admin-quick { display: flex; flex-wrap: wrap; gap: .55rem; }
+.ja-quick-btn {
+  padding: .6rem 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background: var(--body-bg);
+  color: var(--body-fg);
+  font-size: .85rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ja-quick-btn:hover { border-color: #38bdf8; color: var(--link-fg); }
+.ja-quick-btn.primary {
+  background: linear-gradient(120deg, #0284c7, #4f46e5);
+  border-color: transparent;
+  color: #fff;
+}
+.ja-quick-btn.primary:hover { filter: brightness(1.12); color: #fff; }
+
+/* App list dashboard cards */
+.app-list .module { margin-bottom: 1rem; }
+.app-list .module h2 { font-size: 1rem; }
+.app-list .module .caption { font-size: .8rem; }
+#content-related .module { border-radius: 14px; }
+
+/* ---------- Tables, Changelist ---------- */
+#result_list, table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+#result_list thead th, table thead th {
+  background: var(--darkened-bg);
+  font-size: .78rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--body-quiet-color);
+}
+#changelist-filter {
+  border: 1px solid var(--hairline-color);
+  border-radius: 14px;
+  overflow: hidden;
+}
+#changelist-filter h2 { background: var(--darkened-bg); font-size: .85rem; }
+#changelist-search { margin-bottom: 1rem; }
+#toolbar { margin-bottom: 1rem; }
+
+/* ---------- Forms & Inputs ---------- */
+input[type="text"], input[type="password"], input[type="email"],
+input[type="url"], input[type="number"], input[type="search"],
+input[type="date"], input[type="tel"], select, textarea, .vTextField {
+  border: 1px solid var(--border-color);
+  border-radius: 9px;
+  background: var(--body-bg);
+  color: var(--body-fg);
+  padding: 7px 10px;
+  font: inherit;
+  font-size: .92rem;
+}
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid rgba(56, 189, 248, .45);
+  outline-offset: 1px;
+}
+fieldset.module { padding: 1rem 1.2rem; }
+.form-row { padding: .65rem 0; }
+.form-row .help, .help {
+  color: var(--body-quiet-color);
+  font-size: .82rem;
+}
+label { font-weight: 600; }
+.errornote, .errorlist {
+  border-radius: 10px;
+  color: var(--error-fg);
+}
+
+/* ---------- Buttons & Links ---------- */
+.button, input[type="submit"], .submit-row input, .object-tools a,
+#changelist-form .actions input[type="submit"] {
+  border-radius: 9px;
+  border: 1px solid transparent;
+  padding: 8px 14px;
+  font-size: .87rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.button:hover, input[type="submit"]:hover { filter: brightness(1.08); }
+.button.default, .submit-row input.default {
+  background: var(--default-button-bg);
+}
+.button, input[type="submit"] { background: var(--button-bg); }
+a.addlink, .addlink {
+  display: inline-block;
+  padding: .45rem .85rem;
+  border-radius: 9px;
+  background: var(--button-bg);
+  color: #fff;
+  font-weight: 600;
+}
+a.addlink:hover { background: var(--button-hover-bg); color: #fff; }
+.submit-row {
+  background: var(--darkened-bg);
+  border: 1px solid var(--hairline-color);
+  border-radius: 14px;
+  padding: .9rem 1rem;
+}
+
+/* ---------- Messages ---------- */
+ul.messagelist li {
+  border-radius: 10px;
+  padding: .75rem 1rem .75rem 2.6rem;
+  margin-bottom: .7rem;
+  font-size: .9rem;
+}
+ul.messagelist li.success { background: var(--message-success-bg); }
+ul.messagelist li.info { background: var(--message-info-bg); }
+ul.messagelist li.warning { background: var(--message-warning-bg); }
+ul.messagelist li.error { background: var(--message-error-bg); }
+
+/* ---------- Login page (custom template) ---------- */
+.ja-admin-login-note {
+  font-size: .82rem;
+  color: var(--body-quiet-color);
+}
+
+/* ---------- Mobile / Android admin ---------- */
+@media (max-width: 768px) {
+  #header { padding: .6rem 14px; }
+  #content { padding: 1rem 14px 2rem; }
+  .breadcrumbs { padding: .6rem 14px; }
+  .ja-admin-hero { padding: 1.2rem; }
+  .ja-admin-hero h1 { font-size: 1.4rem; }
+  .ja-admin-quick { width: 100%; }
+  .ja-quick-btn { flex: 1 1 auto; text-align: center; }
+  #user-tools { font-size: .8rem; }
+}

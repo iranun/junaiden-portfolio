@@ -1,0 +1,208 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Junaiden Alon | BSCS Graduate & Developer{% endblock %}
+
+{% block content %}
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <span class="badge"><span class="dot"></span> {{ profile.availability|default:"Open to opportunities" }}</span>
+    <h1>Hi, I'm <span class="accent">{{ profile.full_name|default:"Junaiden Alon" }}</span><span class="accent">.</span></h1>
+    <p class="hero-headline">{{ profile.headline|default:"Building clean, useful web apps — one project at a time." }}</p>
+
+    <div class="hero-meta">
+      <span>🎓 BSCS Graduate · USM Kabacan</span>
+      <span>💻 {{ profile.role|default:"Developer" }}</span>
+      <span>📍 {{ profile.location|default:"Kabacan, Cotabato, Philippines" }}</span>
+    </div>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="#works">View My Works ↓</a>
+      <a class="btn btn-ghost" href="#contact">Get in Touch</a>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-number accent">{{ total_projects }}</div>
+        <div class="stat-label">Completed works</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number accent">{{ total_years }}</div>
+        <div class="stat-label">Years of projects</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number accent">BSCS</div>
+        <div class="stat-label">USM Kabacan graduate</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">About me</p>
+      <h2>Code with purpose, built to last.</h2>
+    </div>
+
+    <div class="about-grid">
+      <div class="card">
+        <p class="about-text">
+          {{ profile.about|default:"BS Computer Science graduate from the University of Southern Mindanao (USM) Kabacan. I enjoy turning ideas into simple, reliable software and learning something new with every build." }}
+        </p>
+        <div class="chips">
+          {% for skill in skills %}
+            <span class="chip">{{ skill }}</span>
+          {% empty %}
+            <span class="chip">Django</span>
+            <span class="chip">PostgreSQL</span>
+            <span class="chip">JavaScript</span>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="card">
+        <ul class="edu-list">
+          <li>
+            <span class="icon">🎓</span>
+            <div>
+              <strong>{{ profile.degree|default:"BS in Computer Science" }}</strong>
+              <small>{{ profile.school|default:"University of Southern Mindanao (USM) — Kabacan" }}</small>
+            </div>
+          </li>
+          <li>
+            <span class="icon">📍</span>
+            <div>
+              <strong>Based in {{ profile.location|default:"Kabacan, Cotabato, Philippines" }}</strong>
+              <small>Open to remote and on-site work</small>
+            </div>
+          </li>
+          <li>
+            <span class="icon">🛠</span>
+            <div>
+              <strong>What I build</strong>
+              <small>Web apps, information systems, and clean user interfaces</small>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKS -->
+<section class="section section-alt" id="works">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Portfolio</p>
+      <h2>Completed Works</h2>
+      <p>Mga natapos na proyekto sa iba't ibang taon. Pwede mong i-filter ayon sa taon, kategorya, o tech.</p>
+    </div>
+
+    <!-- Simple GET filters: walang JavaScript na kailangan -->
+    <div class="filter-bar">
+      <form class="filter-form" method="get" action="{% url 'home' %}">
+        <input type="search" name="q" value="{{ filters.q }}" placeholder="Search title, tech, role...">
+        <select name="year" aria-label="Filter by year">
+          <option value="">All years</option>
+          {% for y in years %}
+            <option value="{{ y }}" {% if filters.year == y|stringformat:"s" %}selected{% endif %}>{{ y }}</option>
+          {% endfor %}
+        </select>
+        <select name="category" aria-label="Filter by category">
+          <option value="">All categories</option>
+          {% for cat in categories %}
+            <option value="{{ cat }}" {% if filters.category == cat %}selected{% endif %}>{{ cat }}</option>
+          {% endfor %}
+        </select>
+        <div class="filter-actions">
+          <button class="btn btn-primary btn-sm" type="submit">Filter</button>
+          <span class="filter-count">{{ projects|length }} result{{ projects|length|pluralize }}</span>
+          <a class="clear-link" href="{% url 'home' %}#works">Clear</a>
+        </div>
+      </form>
+    </div>
+
+    {% regroup projects by year as year_list %}
+    {% for group in year_list %}
+      <div class="year-group">
+        <h3 class="year-heading"><span class="year-badge">{{ group.grouper }}</span></h3>
+        <div class="project-grid">
+          {% for project in group.list %}
+            <article class="project-card">
+              <div class="project-cover">
+                {% if project.featured %}<span class="featured-tag">★ Featured</span>{% endif %}
+                {% if project.image_url %}
+                  <img src="{{ project.image_url }}" alt="{{ project.title }}">
+                {% endif %}
+                <span class="cover-year">{{ project.year }}</span>
+                <span class="cover-code">{{ project.category }}</span>
+              </div>
+              <div class="project-body">
+                <div class="project-meta">
+                  <span class="pill">{{ project.category }}</span>
+                  {% if project.role %}<span>{{ project.role }}</span>{% endif %}
+                </div>
+                <h3><a href="{% url 'project_detail' project.slug %}">{{ project.title }}</a></h3>
+                <p class="project-summary">{{ project.summary }}</p>
+                {% if project.tech_list %}
+                  <div class="tech-tags">
+                    {% for tech in project.tech_list %}<span>{{ tech }}</span>{% endfor %}
+                  </div>
+                {% endif %}
+                <div class="project-links">
+                  <a class="btn btn-ghost btn-sm" href="{% url 'project_detail' project.slug %}">Details →</a>
+                  {% if project.live_url %}<a class="btn btn-primary btn-sm" href="{{ project.live_url }}" target="_blank" rel="noopener">Live Demo</a>{% endif %}
+                  {% if project.repo_url %}<a class="btn btn-ghost btn-sm" href="{{ project.repo_url }}" target="_blank" rel="noopener">Source</a>{% endif %}
+                </div>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      </div>
+    {% empty %}
+      <div class="empty-state">
+        <h3>Wala pang projects na makikita</h3>
+        <p>Mag-login sa Admin para magdagdag ng unang natapos mong trabaho.</p>
+        <a class="btn btn-primary btn-sm" href="{% url 'login' %}">Go to Admin</a>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Contact</p>
+      <h2>Let's build something together.</h2>
+      <p>Buksan para sa collaboration, freelance projects, at career opportunities.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="card">
+        <strong>Get in touch</strong>
+        <p class="about-text" style="margin-top:.6rem;">
+          Kung may tanong, proyekto, o opportunity, pwede mong maabot ako sa email.
+        </p>
+        {% if profile.email %}
+          <a class="btn btn-primary" href="mailto:{{ profile.email }}">✉ {{ profile.email }}</a>
+        {% else %}
+          <p class="about-text" style="margin:0;">Idagdag ang email address sa Admin → Profile para lumitaw dito.</p>
+        {% endif %}
+      </div>
+
+      <div class="card">
+        <strong>Links</strong>
+        <div class="contact-links">
+          {% if profile.github_url %}<a class="btn btn-ghost btn-sm" href="{{ profile.github_url }}" target="_blank" rel="noopener">GitHub ↗</a>{% endif %}
+          {% if profile.linkedin_url %}<a class="btn btn-ghost btn-sm" href="{{ profile.linkedin_url }}" target="_blank" rel="noopener">LinkedIn ↗</a>{% endif %}
+          <a class="btn btn-ghost btn-sm" href="{% url 'login' %}">Admin Login</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

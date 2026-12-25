@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Login | Junaiden Alon{% endblock %}
+
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-card">
+    <span class="badge"><span class="dot"></span> Junaiden Alon · Portfolio Admin</span>
+    <h1>Welcome back</h1>
+    <p>Mag-login para i-update ang profile at mga natapos na trabaho.</p>
+
+    {% if form.errors %}
+      <div class="auth-errors">Mali ang username o password. Subukan ulit.</div>
+    {% endif %}
+
+    <form class="auth-form" method="post" action="{% url 'admin:login' %}">
+      {% csrf_token %}
+      <div>
+        <label for="id_username">Username</label>
+        <input type="text" name="username" id="id_username" autocomplete="username" required autofocus value="{{ form.username.value|default:'' }}">
+      </div>
+      <div>
+        <label for="id_password">Password</label>
+        <input type="password" name="password" id="id_password" autocomplete="current-password" required>
+      </div>
+      <input type="hidden" name="next" value="{{ next }}">
+      <button class="btn btn-primary" type="submit">Log in →</button>
+    </form>
+
+    <div class="auth-extra">
+      <a href="{% url 'password_reset' %}">Forgot password?</a>
+      <a href="{% url 'home' %}">← Back to portfolio</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a0f1c">
+  <meta name="description" content="Junaiden Alon — BSCS Graduate (USM Kabacan) & Developer. Portfolio of completed works.">
+  <title>{% block title %}Junaiden Alon | Developer Portfolio{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{% url 'home' %}" aria-label="Junaiden Alon home">
+        <span class="brand-mark">JA</span>
+        <span class="brand-name">Junaiden<span class="accent">.</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="{% url 'home' %}#about">About</a>
+        <a href="{% url 'home' %}#works">Works</a>
+        <a href="{% url 'home' %}#contact">Contact</a>
+        <a class="nav-admin" href="{% url 'login' %}">Admin</a>
+        <button class="theme-toggle" id="themeToggle" type="button" title="Switch theme" aria-label="Switch theme">☀</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© {% now "Y" %} Junaiden Alon · BSCS, USM Kabacan</p>
+      <p class="footer-links">
+        <span>Built with Django</span>
+        <a href="{% url 'login' %}">Admin login</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>
