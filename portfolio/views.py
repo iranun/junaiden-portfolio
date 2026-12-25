@@ -1,7 +1,13 @@
 from django.db.models import Q
+from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, render
 
 from .models import Profile, Project
+
+
+def healthz(request):
+    """Simple health check endpoint para sa Render."""
+    return HttpResponse("ok", content_type="text/plain")
 
 
 def home(request):
