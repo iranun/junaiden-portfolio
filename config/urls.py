@@ -1,6 +1,11 @@
+from pathlib import Path
+
+import django
+from django.conf import settings
 from django.contrib import admin
 from django.contrib.auth import views as auth_views
-from django.urls import include, path
+from django.urls import include, path, re_path
+from django.views.static import serve
 
 urlpatterns = [
     path("admin/", admin.site.urls),
@@ -48,4 +53,20 @@ urlpatterns = [
         name="password_reset_complete",
     ),
     path("", include("portfolio.urls")),
+]
+
+# Fallback: direktang i-serve ang CSS/JS kahit hindi mahanap ng WhiteNoise
+# ang collectstatic output (kapag DEBUG=False sa deployment).
+_ADMIN_STATIC = Path(django.__file__).parent / "contrib" / "admin" / "static" / "admin"
+urlpatterns += [
+    re_path(
+        r"^static/admin/(?P<path>.*)$",
+        serve,
+        {"document_root": _ADMIN_STATIC},
+    ),
+    re_path(
+        r"^static/(?P<path>.*)$",
+        serve,
+        {"document_root": settings.BASE_DIR / "static"},
+    ),
 ]
