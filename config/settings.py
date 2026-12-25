@@ -149,6 +149,7 @@ STORAGES = {
         "BACKEND": "whitenoise.storage.CompressedStaticFilesStorage",
     }
 }
+WHITENOISE_USE_FINDERS = True  # Mag-serve din mula sa static/ kahit walang collectstatic output
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # ---------------------------------------------------------------------------
