@@ -31,12 +31,15 @@ Buksan sa browser: **http://127.0.0.1:8000**
 > `seed_demo` ay nagdadagdag ng 6 na **sample** projects (2022–2026) para makita agad ang itsura. Pwede mong i-edit o burahin lahat sa Admin pagkatapos.
 
 ### Admin account
-Handa na ang default admin para makapag-login ka agad:
+Gumawa ng admin account sa pamamagitan ng:
 
-- **Username:** `admin`
-- **Password:** `ChangeMe123!`
+```powershell
+python manage.py reset_admin_password
+```
 
-**Palitan ito agad** gamit ang `python manage.py reset_admin_password` (o i-change sa Admin → Users), at ilagay ang totoo mong email sa admin user para gumana ang Forgot Password. Pwede rin gumamit ng `python manage.py createsuperuser` para gumawa ng bagong admin.
+Ilagay ang username (`admin` by default) at **sarili mong malakas na password**. Pwede rin ang `python manage.py createsuperuser`.
+
+Ilagay ang totoo mong email sa admin user (**Admin → Users**) para gumana ang Forgot Password. Huwag ilagay ang password sa README o sa anumang naka-commit na file.
 
 | Page | URL |
 |---|---|
