@@ -7,7 +7,7 @@ from .models import Profile, Project
 
 def healthz(request):
     """Simple health check endpoint para sa Render."""
-    return HttpResponse("ok", content_type="text/plain")
+    return HttpResponse("ok-v2-static-fallback", content_type="text/plain")
 
 
 def home(request):
