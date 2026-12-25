@@ -7,6 +7,15 @@ from django.contrib.auth import views as auth_views
 from django.urls import include, path, re_path
 from django.views.static import serve
 
+from portfolio.bootstrap_admin import bootstrap_admin
+
+# One-time admin creation kapag una nang nag-deploy (walang Shell na kailangan).
+try:
+    bootstrap_admin()
+except Exception:
+    # Baka hindi pa umiiral ang auth_user table habang nasa build/migrate stage.
+    pass
+
 urlpatterns = [
     path("admin/", admin.site.urls),
     # Custom styled login + built-in password reset (secure, may token)

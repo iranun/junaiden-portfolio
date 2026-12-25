@@ -174,6 +174,12 @@ EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "")
 EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
 DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "portfolio@example.com")
 
+# One-time admin bootstrap para sa Free Render (walang Shell / upgrade na kailangan).
+# Kapag walang superuser pa sa database, awtomatikong gagawin ang admin mula sa env vars.
+BOOTSTRAP_ADMIN_USERNAME = os.environ.get("BOOTSTRAP_ADMIN_USERNAME", "")
+BOOTSTRAP_ADMIN_EMAIL = os.environ.get("BOOTSTRAP_ADMIN_EMAIL", "")
+BOOTSTRAP_ADMIN_PASSWORD = os.environ.get("BOOTSTRAP_ADMIN_PASSWORD", "")
+
 # I-enable lang kapag HTTPS na ang deployed site.
 USE_HTTPS = os.environ.get("USE_HTTPS", "False").lower() in ("1", "true", "yes")
 if USE_HTTPS:
