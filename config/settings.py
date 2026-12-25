@@ -92,6 +92,10 @@ USE_POSTGRES = os.environ.get("USE_POSTGRES", "False").lower() in (
 
 if DATABASE_URL.startswith(("postgres://", "postgresql://")):
     parsed = urlparse(DATABASE_URL)
+    ssl_kwargs = {}
+    for param in parsed.query.split("&"):
+        if param.startswith("sslmode="):
+            ssl_kwargs["sslmode"] = param.split("=", 1)[1]
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.postgresql",
@@ -101,6 +105,7 @@ if DATABASE_URL.startswith(("postgres://", "postgresql://")):
             "HOST": parsed.hostname or "localhost",
             "PORT": parsed.port or 5432,
             "CONN_MAX_AGE": 60,
+            **({"OPTIONS": ssl_kwargs} if ssl_kwargs else {}),
         }
     }
 elif USE_POSTGRES:
